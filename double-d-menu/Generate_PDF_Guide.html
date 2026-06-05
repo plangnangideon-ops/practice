@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Management Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            background: white;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+        .step {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: Consolas, Monaco, monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .important {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .important strong {
+            color: #856404;
+            display: block;
+            margin-bottom: 5px;
+        }
+        code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            color: #d63384;
+        }
+        @media print {
+            body {
+                padding: 0;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print" style="text-align: center; margin-bottom: 20px; padding: 10px; background: #e8f5e9; color: #2e7d32; border-radius: 8px;">
+        <strong>Tip:</strong> The print window should open automatically. Choose "Save as PDF".
+    </div>
+
+    <h1>Double D Apartments: Digital Menu Management Guide</h1>
+    
+    <p>This guide will show you how to easily update your digital menu's items, prices, and categories without needing to write complex code or contact a developer.</p>
+
+    <div class="step">
+        <h2>Step 1: Open the Menu Data File</h2>
+        <p>All the menu items and prices are stored in a single text file.</p>
+        <ol>
+            <li>Open the <strong><code>double-d-menu</code></strong> folder on your computer.</li>
+            <li>Open the <strong><code>src</code></strong> folder.</li>
+            <li>Right-click the <strong><code>data.ts</code></strong> file.</li>
+            <li>Select <strong>"Open with"</strong> and choose <strong>Notepad</strong> (or a code editor like VS Code).</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <h2>Step 2: Make Your Changes</h2>
+        <p>Inside the file, you will see your menu grouped by categories like <code>BREAKFAST</code>, <code>STARTERS</code>, <code>SALADS</code>, etc.</p>
+        
+        <p>Here is an example of what it looks like:</p>
+        <div class="code-block">
+{
+  title: "STARTERS",
+  items: [
+    { name: "Chicken Wings (8 pcs)", price: "₦10,000", description: "Choice of plain..." }
+  ]
+}
+        </div>
+
+        <p><strong>How to change a price:</strong><br>
+        Find the item you want to update and change the price inside the quotes. <br>
+        <em>Example: Change <code>"₦10,000"</code> to <code>"₦12,000"</code></em></p>
+
+        <p><strong>How to add a new item:</strong></p>
+        <ol>
+            <li>Copy an existing line inside the <code>items</code> list.</li>
+            <li>Paste it directly below.</li>
+            <li>Update the <code>name</code>, <code>price</code>, and <code>description</code>.</li>
+        </ol>
+
+        <div class="important">
+            <strong>⚠️ Punctuation Matters!</strong>
+            <ul>
+                <li>Always keep the quotation marks (<code>" "</code>) around the name and price.</li>
+                <li>Ensure there is a comma (<code>,</code>) at the end of every item line, <em>except</em> the very last item in the list.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="step">
+        <h2>Step 3: Test Your Changes (Optional)</h2>
+        <p>Before sending the updates to your live website, you can see how it looks on your computer:</p>
+        <ol>
+            <li>Go back to the main <strong><code>double-d-menu</code></strong> folder.</li>
+            <li>Double-click the <strong><code>START_MENU.bat</code></strong> file.</li>
+            <li>A black window will open, and shortly after, the menu will load in your web browser.</li>
+            <li>Check to make sure your new prices or items look correct!</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <h2>Step 4: Publish to the Live Website</h2>
+        <p>Once you are happy with the changes, it's time to make them live for your customers.</p>
+        <ol>
+            <li>Go back to the main <strong><code>double-d-menu</code></strong> folder.</li>
+            <li>Double-click the <strong><code>PUBLISH_MENU.bat</code></strong> file.</li>
+            <li>A black window will appear showing the progress. Wait for it to finish installing and publishing.</li>
+            <li>When you see <strong>"PUBLISHING COMPLETE!"</strong>, your live website has been updated automatically. You can safely close the black window.</li>
+        </ol>
+    </div>
+
+    <script>
+        // Automatically open the print dialog to save as PDF
+        window.onload = function() {
+            setTimeout(function() {
+                window.print();
+            }, 500);
+        };
+    </script>
+</body>
+</html>
